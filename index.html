@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shellbound — Hollow Knight Companion</title>
+  <meta name="description" content="100% static offline-ready Hollow Knight companion featuring Hunter's Archive, Godhome Tactician Boss Advisor, Interactive Charm Bench, and Hallownest Map.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div class="hk-backdrop">
+    <header class="site-header">
+      <div class="nav-inner">
+        <button type="button" class="brand-btn" data-mode="archive" aria-label="Shellbound Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="brand-icon" viewBox="0 0 64 64">
+              <path d="M19 11 C15 17, 15 24, 18 29 C16 33, 17 44, 23 49 C27 52, 37 52, 41 49 C47 44, 48 33, 46 29 C49 24, 49 17, 45 11 C42 18, 40 22, 37 25 C34 24, 30 24, 27 25 C24 22, 22 18, 19 11 Z" fill="#e8e6e1"/>
+              <ellipse cx="25.5" cy="35.5" rx="3.4" ry="5.2" fill="#07090d"/>
+              <ellipse cx="38.5" cy="35.5" rx="3.4" ry="5.2" fill="#07090d"/>
+            </svg>
+          </span>
+          <span style="min-width:0;">
+            <span class="brand-title">Shellbound</span>
+            <span class="brand-sub">Hollow Knight Companion</span>
+          </span>
+        </button>
+
+        <div class="nav-desktop-wrap">
+          <nav class="nav-segmented" aria-label="Primary application modes" role="tablist">
+            <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-mode="archive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Hunter's Archive</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="tactician">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Godhome Tactician</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="bench">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <span>Charm Bench</span>
+            </button>
+            <button type="button" class="nav-tab" role="tab" aria-selected="false" data-mode="map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span>Hallownest Map</span>
+            </button>
+          </nav>
+
+          <div class="worlds-wrap">
+            <button type="button" id="worlds-trigger" class="worlds-trigger" aria-expanded="false" aria-controls="worlds-menu" aria-label="Hallownest — Switch companion world">
+              <span>Hallownest</span>
+              <svg class="worlds-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="worlds-menu" class="worlds-menu" hidden role="menu" aria-label="Companion worlds">
+              <div class="worlds-menu-header">Other Worlds</div>
+              <div id="worlds-menu-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-controls">
+          <span id="mobile-active-pill" class="mobile-active-pill">Hunter's Archive</span>
+          <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden aria-label="Mobile navigation menu">
+        <div class="mobile-nav-list">
+          <button type="button" class="mobile-nav-btn is-active" data-mode="archive">
+            <span>Hunter's Archive</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="tactician">
+            <span>Godhome Tactician</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="bench">
+            <span>Charm Bench</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" data-mode="map">
+            <span>Hallownest Map</span>
+          </button>
+        </div>
+        <div class="mobile-worlds-section">
+          <div class="mobile-worlds-label">Hallownest</div>
+          <div id="mobile-worlds-list"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-archive" class="view-panel"></section>
+      <section id="view-tactician" class="view-panel" hidden></section>
+      <section id="view-bench" class="view-panel" hidden></section>
+      <section id="view-map" class="view-panel" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Shellbound — 100% Static Hollow Knight Companion</span>
+        <span>All Lore, Tactics &amp; Artwork Bundled Locally</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="status-toast" class="status-toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="./data/hk-bundle.js"></script>
+  <script src="./data/app-data.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/engine-tactics.js"></script>
+  <script src="./js/engine-bench.js"></script>
+  <script src="./js/view-archive.js"></script>
+  <script src="./js/view-tactician.js"></script>
+  <script src="./js/view-bench.js"></script>
+  <script src="./js/view-map.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

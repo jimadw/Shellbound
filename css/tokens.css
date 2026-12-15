@@ -1,0 +1,164 @@
+/* Design Tokens — Shellbound Hallownest Obsidian & Soul Aesthetic (Gracebound-Matched Craft) */
+:root {
+  color-scheme: dark;
+  --bg-abyss: #07090d;
+  --bg-slate: #0e121a;
+  --bg-panel: #141a24;
+  --bg-elevated: #19212e;
+  --bg-hover: #1e2838;
+
+  --text-bone: #e8e6e1;
+  --text-muted: #a6a39a;
+  --text-dim: #737068;
+
+  --accent-soul: #88d4f7;
+  --accent-soul-bright: #b8e8ff;
+  --accent-soul-soft: rgba(136, 212, 247, 0.22);
+  --accent-soul-faint: rgba(136, 212, 247, 0.11);
+  --accent-soul-line: rgba(136, 212, 247, 0.36);
+
+  --accent-amber: #e88b3a;
+  --accent-amber-soft: rgba(232, 139, 58, 0.18);
+  --accent-amber-line: rgba(232, 139, 58, 0.5);
+
+  --border-hairline: rgba(136, 212, 247, 0.16);
+  --border-strong: rgba(136, 212, 247, 0.34);
+  --border-neutral: rgba(232, 230, 225, 0.11);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --nav-height: 62px;
+  --max-width: 1280px;
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-abyss);
+  color: var(--text-bone);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100vw;
+  scroll-behavior: smooth;
+}
+
+.hk-backdrop {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(136, 212, 247, 0.08), transparent 65%),
+    radial-gradient(ellipse 45% 30% at 90% 100%, rgba(72, 128, 168, 0.05), transparent 60%);
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--text-bone);
+}
+
+p {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:not(:disabled),
+a[href],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not(:disabled),
+[role="option"]:not(:disabled),
+select,
+.is-clickable {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"],
+.is-disabled {
+  cursor: not-allowed !important;
+}
+
+/* Hide native number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-soul);
+  outline-offset: 2px;
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232d3d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334259;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
