@@ -21,22 +21,33 @@
 
   function renderWorldsList() {
     var worlds = (global.APP_DATA && global.APP_DATA.otherWorlds) || [];
+    var extIcon =
+      '<svg class="world-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>' +
+      '<polyline points="15 3 21 3 21 9"/>' +
+      '<line x1="10" y1="14" x2="21" y2="3"/>' +
+      '</svg>';
+
     return worlds.map(function (w) {
       if (w.live && w.url) {
         return (
-          '<a class="world-item" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span><span class="world-item-title">' + esc(w.title) + '</span>' +
-          '<span class="world-item-sub">' + esc(w.subtitle) + '</span></span>' +
+          '<a class="world-item" href="' + esc(w.url) + '" target="_blank" rel="noopener noreferrer" role="menuitem">' +
+          '<span class="world-item-copy">' +
+          '<span class="world-item-title"><span class="world-item-name">' + esc(w.title) + '</span>' + extIcon + '</span>' +
+          '<span class="world-item-sub">' + esc(w.subtitle) + '</span>' +
+          '</span>' +
           '<span class="world-badge is-live">' + esc(w.badge) + '</span>' +
           '</a>'
         );
       }
       return (
-        '<div class="world-item is-disabled" role="menuitem" aria-disabled="true" tabindex="-1">' +
-        '<span><span class="world-item-title">' + esc(w.title) + '</span>' +
-        '<span class="world-item-sub">' + esc(w.subtitle) + '</span></span>' +
+        '<button type="button" class="world-item is-disabled" disabled aria-disabled="true" role="menuitem">' +
+        '<span class="world-item-copy">' +
+        '<span class="world-item-title"><span class="world-item-name">' + esc(w.title) + '</span></span>' +
+        '<span class="world-item-sub">' + esc(w.subtitle) + '</span>' +
+        '</span>' +
         '<span class="world-badge is-soon">' + esc(w.badge) + '</span>' +
-        '</div>'
+        '</button>'
       );
     }).join('');
   }
