@@ -12,12 +12,12 @@
       badge: 'Live',
     },
     {
-      id: 'blasphemous',
-      title: 'Blasphemous 1 & 2',
-      subtitle: 'Cvstodia',
-      url: null,
-      live: false,
-      badge: 'Coming Soon',
+      id: 'guiltbound',
+      title: 'Guiltbound',
+      subtitle: 'Blasphemous 1 & 2',
+      url: 'https://jimadw.github.io/Guiltbound/',
+      live: true,
+      badge: 'Live',
     },
     {
       id: 'dark-souls',
