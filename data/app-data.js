@@ -20,12 +20,12 @@
       badge: 'Live',
     },
     {
-      id: 'dark-souls',
-      title: 'Dark Souls Trilogy',
-      subtitle: 'Lordran · Drangleic · Lothric',
-      url: null,
-      live: false,
-      badge: 'Coming Soon',
+      id: 'soulbound',
+      title: 'Soulbound',
+      subtitle: 'Dark Souls Trilogy',
+      url: 'https://jimadw.github.io/Soulbound/',
+      live: true,
+      badge: 'Live',
     },
   ];
 

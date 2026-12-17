@@ -79,7 +79,6 @@
     render: function (root, state) {
       var tac = state.tactician;
       var bosses = (global.HK_DATA && global.HK_DATA.bosses) || [];
-      var guides = (global.APP_DATA && global.APP_DATA.bossGuides) || {};
       var stages = (global.APP_DATA && global.APP_DATA.stages) || {};
       var charmMap = HKApp.BenchEngine.getCharmMap();
 
@@ -100,12 +99,11 @@
       } else {
         listEl.innerHTML = filtered.map(function (b) {
           var active = b.id === tac.bossId ? ' is-active' : '';
-          var hasGuide = Boolean(guides[b.id]);
           return (
             '<button type="button" class="boss-option' + active + '" data-boss-id="' + esc(b.id) + '" role="option" aria-selected="' + (b.id === tac.bossId ? 'true' : 'false') + '">' +
             '<span style="min-width:0;flex:1;"><span class="boss-option-name">' + esc(b.name) + '</span>' +
             '<span class="boss-option-area">' + esc(b.subArea || b.areaName) + '</span></span>' +
-            '<span class="badge ' + (hasGuide ? 'badge-soul' : '') + '">' + (hasGuide ? 'Guide' : 'Tag AI') + '</span>' +
+            '<span class="font-mono-num" style="font-size:0.7rem;color:var(--text-dim);flex-shrink:0;">HP ' + esc(b.hp) + '</span>' +
             '</button>'
           );
         }).join('');
@@ -167,7 +165,6 @@
         '<span>·</span>' +
         '<span>' + esc(boss.subArea || boss.areaName) + '</span>' +
         '<span class="badge ' + diffBadgeCls + '">' + esc(strategy.difficulty) + ' Threat</span>' +
-        '<span class="badge">' + (strategy.source === 'curated' ? 'Curated Guide' : 'Tag-Driven Tactics') + '</span>' +
         '</div>' +
         '</div>' +
         '</div>' +

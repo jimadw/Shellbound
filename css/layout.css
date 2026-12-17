@@ -533,7 +533,8 @@ a.world-item:hover .world-ext-icon {
 /* Tablet narrowing (768px..1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   .nav-inner {
-    padding: 8px 16px;
+    padding: 8px 14px;
+    gap: 8px;
   }
 
   .brand-sub {
@@ -541,8 +542,20 @@ a.world-item:hover .world-ext-icon {
   }
 
   .nav-tab {
-    padding: 6px 9px;
-    font-size: 0.76rem;
+    padding: 6px 7px;
+    font-size: 0.73rem;
+    gap: 5px;
+  }
+
+  .nav-tab svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .worlds-trigger {
+    padding-left: 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 
   .split-archive,
